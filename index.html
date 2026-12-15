@@ -118,8 +118,8 @@ async function admin(){
  if(!ok)return `<div class="card">${t('cfg')}</div>`;
  const {data:{session}}=await sb.auth.getSession();
  if(!session)return `<div class="card"><h2>${t('admin')}</h2><form data-login><label>Email</label><input name="e" type="email" required><label>Password</label><input name="p" type="password" required><button class="btn">Login</button></form></div>`;
- if(!role){const r=await sb.from('profiles').select('role').eq('id',session.user.id).maybeSingle();role=r.data?.role||'none'}
- if(!ME.includes(role))return `<div class="card">অনুমতি নেই / No access.<br><button class="btn" data-out>Logout</button></div>`;
+ let er='';if(!role||role==='none'){const r=await sb.from('profiles').select('role').eq('id',session.user.id).maybeSingle();role=r.data?.role||'none';er=r.error?r.error.message:'row not found for '+session.user.id}
+ if(!ME.includes(role))return `<div class="card">অনুমতি নেই / No access.<br><small>${esc(er)}</small><br><button class="btn" data-out>Logout</button></div>`;
  const tabs=[['dash','📊 হিসাব'],...(RO.includes(role)?[['settings','⚙ সেটিংস'],...Object.keys(R).map(k=>[k,R[k][0]])]:[]),...Object.keys(T).filter(k=>T[k][1].includes(role)).map(k=>[k,T[k][0]])];
  return `<h2>Admin Panel <small>(${role})</small></h2><div class="tabs">${tabs.map(x=>`<button class="btn ${tab===x[0]?'y':''}" data-tab="${x[0]}">${x[1]}</button>`).join('')}<button class="btn r" data-out>Logout</button></div><div id="tb">...</div>`}
 async function renderTab(){const b=$('#tb');if(!b)return;
