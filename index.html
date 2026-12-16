@@ -87,7 +87,7 @@ async function donateForm(){
  <div class="card">${pm.length?`<b>${t('pay')}</b>`+pm.map(p=>`<div class="row"><b>${esc(p.label)}</b><span>${esc(p.details)}</span></div>`).join(''):t('nopay')}</div>
  <form data-t="donations"><label>${t('fund')}</label><select name="fund" required>${fu.length?fu.map(x=>`<option value="${esc(x.name)}">${esc(tr(x,'name'))}</option>`).join(''):`<option>${lang==='bn'?'সাধারণ মানবিক সহায়তা':'General humanitarian aid'}</option>`}</select>
  ${f('donor','donor')}${f('contact','contactf')}${f('amount','amt','number',1,'min="1" step="1"')}
- <label>${t('method')}</label><select name="method" required>${pm.length?pm.map(p=>`<option>${esc(p.label)}</option>`).join(''):'<option>bKash</option><option>Rocket</option><option>Bank</option>'}</select>
+ <label>${t('method')}</label><select name="method" required>${pm.length?pm.map(p=>`<option>${esc(p.label)}</option>`).join(''):'<option>bKash</option><option>Nagad</option><option>Bank</option>'}</select>
  ${f('txn','txn')}${f('receipt','rcpt','file',0)}<label class="c"><input type="checkbox" name="show_name"> ${t('showname')}</label><br><button class="btn" type="submit">${t('submit')}</button></form>
  <p id="tot"></p></div>`}
 async function totals(){if(!ok)return;const r=await sb.rpc('public_totals');if(r.data&&$('#tot'))$('#tot').innerHTML=`<b>${t('tot')}:</b> ${money(r.data.donations)} · ${t('spent')}: ${money(r.data.expenses)} · ${t('left')}: ${money(r.data.donations-r.data.expenses)}`}
@@ -117,7 +117,7 @@ committee:['কমিটি',RO,[['name','নাম'],['title','পদবি'],[
 member_contacts:['সদস্যের ফোন',RO,[['member_name','সদস্যের নাম'],['phone','ফোন']]],
 gallery:['গ্যালারি',ME,[['kind','ধরন','sel',['photo','video']],['title','শিরোনাম'],['url','ছবি/ভিডিও','file']]],
 funds:['তহবিল',RO,[['name','নাম'],['name_en','Name EN']]],
-pay_methods:['পেমেন্ট তথ্য',RO,[['label','মাধ্যম (bKash/Rocket/Bank)'],['details','নম্বর/অ্যাকাউন্ট তথ্য']]],
+pay_methods:['পেমেন্ট তথ্য',RO,[['label','মাধ্যম (বিকাশ/নগদ/ব্যাংক)'],['details','নম্বর/অ্যাকাউন্ট তথ্য']]],
 expenses:['ব্যয়',RO,[['date','তারিখ','date'],['amount','পরিমাণ','number'],['note','বিবরণ']]],
 profiles:['ইউজার ও রোল',['super_admin'],[['id','Auth User ID'],['name','নাম'],['role','Role','sel',['super_admin','admin','media_editor','member']]]]};
 const R={donations:['অনুদান যাচাই',['donor','fund','amount','method','txn','contact','receipt']],help_requests:['সাহায্যের আবেদন',['name','phone','address','kind','details','doc']],volunteers:['স্বেচ্ছাসেবক আবেদন',['name','phone','address','skills','availability','reason']]};
