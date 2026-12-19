@@ -211,7 +211,7 @@ document.addEventListener('change',e=>{if(e.target.id==='mcat')$('#ml').innerHTM
 const close=()=>{$('#nav').classList.remove('o');$('#shade').classList.remove('o')};
 document.addEventListener('input',e=>{if(e.target.id!=='ms')return;const v=e.target.value.trim().toLowerCase();$('#msr').innerHTML=!v?'':(MEM.filter(x=>(x.name||'').toLowerCase().includes(v)).map(x=>`<div class="row"><span>${x.photo?`<img src="${esc(x.photo)}" alt="" style="width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:8px">`:'👤 '}<b>${esc(x.name)}</b></span><small>${esc(x.title||'')}</small></div>`).join('')||t('none'))});
 async function admBtn(){const b=$('#adm');if(!ok||!b)return;const {data:{session}}=await sb.auth.getSession();if(!session){b.style.display='none';return}if(!role||role==='none'){const r=await sb.from('profiles').select('role').eq('id',session.user.id).maybeSingle();role=r.data?.role||'none'}if(!ME.includes(role)){b.style.display='none';return}const on=(location.hash||'').slice(1)==='admin';b.style.display='block';b.textContent=on?'👁 সাধারণ ভিউ':'⚙ অ্যাডমিন ভিউ';b.href=on?'#home':'#admin'}
-async function route(){const h=(location.hash||'#home').slice(1);$('#app').innerHTML='...';
+async function route(){role=null;const h=(location.hash||'#home').slice(1);$('#app').innerHTML='...';
  if(!ok)$('#app').innerHTML=`<div class="card gold">${t('cfg')}</div>`;else $('#app').innerHTML='';
  $('#app').innerHTML+=h==='admin'?await admin():await(P[h]||P.home)();
  if(h==='admin')renderTab();if(h==='home'||h==='donate')totals();window.scrollTo(0,0);admBtn()}
